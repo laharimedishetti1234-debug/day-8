@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .highlight{
+            background-color: aqua;
+            padding: 10px;
+            transform: scale(1.3);
+            border: 2px seagreen;
+        }
+        .card{
+            display: inline-block;
+            width: 158px;
+            padding: 20px;
+            margin: 20px;
+            background-color: rgb(138, 30, 180);
+            text-align: center;
+            border-radius: 10px;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javascript Dom practice</title>
+</head>
+<body>
+    <h1>hello everyone</h1>
+    <div class="container">
+        <h1 id="title">
+            student dashboard
+        </h1>
+        <h2 id="message">welcome to student</h2>
+        <input type="text" id="studentname" placeholder="enter your name">
+        <button onclick="showname()">showname</button>
+        <!--getElementByClassName()-->
+        <h3>My Subjects</h3>
+        <div class="card">HTml</div>
+        <div class="card">CSS</div>
+        <div class="card">Javascript</div>
+        <div class="card">Java</div>
+        <button onclick="Highlightcards()">highlight subjects</button>
+
+        <!--getElementByTagName()-->
+        <h2> My Learning Tasks</h2>
+        <ul>
+            <li>Learn HTML</li>
+            <li>Learn CSS</li>
+            <li>Learn Javascript</li>
+            <li>practice DOM</li>
+        </ul>
+        <button onclick="counttask()">Count Tasks</button>
+        <p id="taskresult"></p>
+        <!--queryselector()-->
+        <h2>student profile</h2>
+        <p class="profile">student : Ram Charan</p>
+        <p class="profile">course : Full Stack Development</p>
+        <button onclick="changeFirstprofile()">change First Profile </button>
+        <!--queryselectorall-->
+        <h2>compelete tasks</h2>
+        <p class="task">complete </p>
+    </div>
+    <script>
+        //1.getElementById()
+        function showname(){
+            let name = document.getElementById("studentname").value;
+            document.getElementById("message").innerText="welcome,"+name+"!"
+        }
+        //2.getElementByClassName()
+        function highlightcards(){
+            let cards = document.getElementsByClassName("card");
+            for (let i= 0; i< cards.length; i++) {
+                cards[i].classList.toggle("highlight");
+                
+            }
+        }
+        //3.getelementbytagname()
+        function counttask(){
+            let tasks =document.getElementsByTagName("li");
+            document.getElementsById("taskresult").innerHTML="total task:"+tasks.length;
+
+        }
+    </script>
+
+    
+</body>
+</html>

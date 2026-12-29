@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>calculator</h1>
+    <pre>
+    Enter first number
+    <input type="text" id="fnum">
+    
+    Enter second number
+    <input type="text" id="snum">
+    <button onclick="addNumbers()">Add</button>
+
+    <button onclick="subNumbers()">Subtract</button>
+
+    <button onclick="mulNumbers()">Multiply</button>
+
+    <button onclick="divNumbers()">Divide</button>
+    </pre>
+    <p id="result"></p>
+    <script>
+        function addNumbers() {
+            let a = document.getElementById("fnum").value;
+            let b = document.getElementById("snum").value;
+            let c = Number(a) + Number(b);
+            document.getElementById("result").innerHTML = "Addition of two numbers is: " + c;
+        }
+
+
+        function subNumbers(){
+            let a = document.getElementById("fnum").value;
+            let b = document.getElementById("snum").value;
+            let c = Number(a) - Number(b);
+            document.getElementById("result").innerHTML = "Subtraction of two numbers is: " + c;
+        }
+
+
+        function mulNumbers(){
+            let a = document.getElementById("fnum").value;
+            let b = document.getElementById("snum").value;
+            let c = Number(a) * Number(b);
+            document.getElementById("result").innerHTML = "Multiplication of two numbers is: " + c;
+        }
+
+
+        function divNumbers(){
+            let a = document.getElementById("fnum").value;
+            let b = document.getElementById("snum").value;
+            let c = Number(a) / Number(b);
+            document.getElementById("result").innerHTML = "Division of two numbers is: " + c;
+        }
+    </script>
+</body>
+</html>
